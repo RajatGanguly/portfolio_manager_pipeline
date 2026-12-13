@@ -1,0 +1,10 @@
+[project]
+name = "portfolio-manager-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-core>=1.12.7",
+    "dbt-databricks>=1.13.1",
+]

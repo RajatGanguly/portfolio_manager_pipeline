@@ -1,0 +1,97 @@
+[0m19:16:25.457756 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E093AD3530>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E093B312E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E093AD3800>]}
+
+
+============================== 19:16:25.674134 | 3c70b9e8-b993-401f-b23c-388de95e6706 ==============================
+[0m19:16:25.674134 [info ] [MainThread]: Running with dbt=1.12.7
+[0m19:16:25.676119 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\rajat\\.dbt', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt init', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'logs'}
+[0m19:16:34.261909 [debug] [MainThread]: Starter project path: D:\Projects\VaR_Analyzer\portfolio_manager_pipeline\.venv\Lib\site-packages\dbt\include\starter_project
+[0m19:16:34.321565 [info ] [MainThread]: Setting up your profile.
+[0m19:16:51.887846 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m19:16:51.889908 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m19:16:51.890934 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m19:20:13.271439 [info ] [MainThread]: Profile portfolio_manager written to C:\Users\rajat\.dbt\profiles.yml using target's profile_template.yml and your supplied values.
+[0m19:20:13.328149 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m19:20:13.330149 [info ] [MainThread]: dbt version: 1.12.7
+[0m19:20:13.331176 [info ] [MainThread]: python version: 3.12.13
+[0m19:20:13.332146 [info ] [MainThread]: python path: D:\Projects\VaR_Analyzer\portfolio_manager_pipeline\.venv\Scripts\python.exe
+[0m19:20:13.333148 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m19:20:13.477066 [info ] [MainThread]: Using profiles dir at C:\Users\rajat\.dbt
+[0m19:20:13.478066 [info ] [MainThread]: Using profiles.yml file at C:\Users\rajat\.dbt\profiles.yml
+[0m19:20:13.478066 [info ] [MainThread]: Using dbt_project.yml file at D:\Projects\VaR_Analyzer\portfolio_manager_pipeline\portfolio_manager\dbt_project.yml
+[0m19:20:13.479159 [info ] [MainThread]: adapter type: databricks
+[0m19:20:13.479159 [info ] [MainThread]: adapter version: 1.13.1
+[0m19:20:13.621603 [info ] [MainThread]: Configuration:
+[0m19:20:13.622601 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m19:20:13.623599 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m19:20:13.624602 [info ] [MainThread]: Required dependencies:
+[0m19:20:13.624602 [debug] [MainThread]: Executing "git --help"
+[0m19:20:13.778946 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m19:20:13.778946 [debug] [MainThread]: STDERR: "b''"
+[0m19:20:13.780037 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m19:20:13.780037 [info ] [MainThread]: Connection:
+[0m19:20:13.780948 [info ] [MainThread]:   host: dbc-95f64a32-ee14.cloud.databricks.com
+[0m19:20:13.780948 [info ] [MainThread]:   http_path: /sql/1.0/warehouses/f3847082ac2fc1ed
+[0m19:20:13.781981 [info ] [MainThread]:   catalog: portfolio_manager
+[0m19:20:13.781981 [info ] [MainThread]:   schema: default
+[0m19:20:13.782949 [info ] [MainThread]: Registered adapter: databricks=1.13.1
+[0m19:20:14.364470 [debug] [MainThread]: Databricks adapter: DatabricksDBTConnection(session-id=None, name=debug) - Creating connection
+[0m19:20:14.364470 [debug] [MainThread]: Acquiring new databricks connection 'debug'
+[0m19:20:15.252153 [info ] [MainThread]: Databricks adapter:   SPOG host (host_type='workspace'): no
+[0m19:20:15.254146 [info ] [MainThread]: Databricks adapter:   workspace_id (from ?o= in http_path): None
+[0m19:20:15.254146 [info ] [MainThread]: Databricks adapter:   databricks-sql-connector version: 4.9.0 (supported)
+[0m19:20:15.255154 [info ] [MainThread]: Databricks adapter:   databricks-sdk version: 0.157.0 (supported)
+[0m19:20:15.256150 [debug] [MainThread]: Using databricks connection "debug"
+[0m19:20:15.257148 [debug] [MainThread]: On debug: select 1 as id
+[0m19:20:15.257148 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:20:18.400472 [debug] [MainThread]: Databricks adapter: Connection(session-id=01f1f6fc-212f-1cf3-b76d-7ddba47f7fda) - Created
+[0m19:20:21.333919 [debug] [MainThread]: SQL status: OK in 6.080 seconds
+[0m19:20:21.335924 [debug] [MainThread]: Databricks adapter: Cursor(session-id=01f1f6fc-212f-1cf3-b76d-7ddba47f7fda, command-id=01f1f6fc-21ef-1a87-8464-4306af2df972) - Closing
+[0m19:20:21.672241 [debug] [MainThread]: On debug: Close
+[0m19:20:21.673263 [debug] [MainThread]: Databricks adapter: Connection(session-id=01f1f6fc-212f-1cf3-b76d-7ddba47f7fda) - Closing
+[0m19:20:21.946138 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m19:20:21.949134 [info ] [MainThread]: [32mAll checks passed![0m
+[0m19:20:21.950139 [info ] [MainThread]: Your new dbt project "portfolio_manager" was created!
+Initialized new project in D:\Projects\VaR_Analyzer\portfolio_manager_pipeline\portfolio_manager\portfolio_manager
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m19:20:21.953136 [debug] [MainThread]: Command `dbt init` succeeded at 19:20:21.953136 after 236.94 seconds
+[0m19:20:21.954133 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E0916AA450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E0BA73D4C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E0BA4DF380>]}
+[0m19:20:21.955600 [debug] [MainThread]: Flushing usage events
+[0m19:20:23.051467 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m19:20:33.081983 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021816936090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021819191EB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218191914F0>]}
+
+
+============================== 19:20:33.092086 | 74ffc75c-6c75-407e-a6b0-0464d1e62cb2 ==============================
+[0m19:20:33.092086 [info ] [MainThread]: Running with dbt=1.12.7
+[0m19:20:33.093992 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\rajat\\.dbt', 'use_colors': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'invocation_command': 'dbt debug', 'log_path': 'logs'}
+[0m19:20:33.187736 [info ] [MainThread]: dbt version: 1.12.7
+[0m19:20:33.188741 [info ] [MainThread]: python version: 3.12.13
+[0m19:20:33.190653 [info ] [MainThread]: python path: D:\Projects\VaR_Analyzer\portfolio_manager_pipeline\.venv\Scripts\python.exe
+[0m19:20:33.191645 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m19:20:35.531555 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m19:20:35.532555 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m19:20:35.533468 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m19:20:37.384891 [info ] [MainThread]: Using profiles dir at C:\Users\rajat\.dbt
+[0m19:20:37.385890 [info ] [MainThread]: Using profiles.yml file at C:\Users\rajat\.dbt\profiles.yml
+[0m19:20:37.385890 [info ] [MainThread]: Using dbt_project.yml file at D:\Projects\VaR_Analyzer\portfolio_manager_pipeline\dbt_project.yml
+[0m19:20:37.386885 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Internal Error
+  Profile should not be None if loading profile completed
+[0m19:20:37.388893 [debug] [MainThread]: Command `dbt debug` failed at 19:20:37.388893 after 4.61 seconds
+[0m19:20:37.388893 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021816046330>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002183F0AE300>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002183F00CB00>]}
+[0m19:20:37.389888 [debug] [MainThread]: Flushing usage events
+[0m19:20:38.513504 [debug] [MainThread]: An error was encountered while trying to flush usage events

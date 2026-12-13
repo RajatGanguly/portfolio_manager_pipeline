@@ -1,0 +1,3 @@
+{
+  "dbt.dbtPythonPathOverride": "D:\\Projects\\VaR_Analyzer\\portfolio_manager_pipeline\\.venv\\Scripts\\python.exe"
+}
