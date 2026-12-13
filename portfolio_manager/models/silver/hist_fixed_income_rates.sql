@@ -1,0 +1,1 @@
+{{ silver_history_rates('hist_fixed_income_rates') }}

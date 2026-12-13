@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Raw portfolio and historical market data in the bronze schema.
+    database: portfolio_manager
+    schema: bronze
+    tables:
+      - name: accounts
+      - name: oltp_equity_trades
+      - name: oltp_fixed_income_trades
+      - name: oltp_fx_trades
+      - name: oltp_commodity_trades
+      - name: oltp_options_trades
+      - name: hist_equity_rates
+      - name: hist_fixed_income_rates
+      - name: hist_fx_rates
+      - name: hist_commodity_rates
+      - name: hist_options_rates

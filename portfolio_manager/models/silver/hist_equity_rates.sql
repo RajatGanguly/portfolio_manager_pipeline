@@ -1,0 +1,1 @@
+{{ silver_history_rates('hist_equity_rates') }}

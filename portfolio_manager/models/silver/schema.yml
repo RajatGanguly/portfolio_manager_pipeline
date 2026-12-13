@@ -1,0 +1,298 @@
+version: 2
+
+models:
+  - name: accounts
+    columns:
+      - name: account_number
+        data_tests:
+          - not_null
+          - unique
+      - name: desk_name
+        data_tests:
+          - not_null
+      - name: base_currency
+        data_tests:
+          - not_null
+      - name: book_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['TRADING', 'BANKING']
+
+  - name: oltp_equity_trades
+    columns:
+      - name: trade_id
+        data_tests:
+          - not_null
+          - unique
+      - name: account_number
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('accounts')
+                field: account_number
+      - name: side
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BUY', 'SELL']
+      - name: quantity
+        data_tests:
+          - not_null
+          - positive_value
+      - name: execution_price
+        data_tests:
+          - not_null
+          - positive_value
+      - name: ticker
+        data_tests:
+          - not_null
+      - name: exchange
+        data_tests:
+          - not_null
+      - name: currency
+        data_tests:
+          - not_null
+      - name: insert_time
+        data_tests:
+          - not_null
+
+  - name: oltp_fixed_income_trades
+    columns:
+      - name: trade_id
+        data_tests:
+          - not_null
+          - unique
+      - name: account_number
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('accounts')
+                field: account_number
+      - name: isin
+        data_tests:
+          - not_null
+      - name: notional_amount
+        data_tests:
+          - not_null
+          - positive_value
+      - name: clean_price
+        data_tests:
+          - not_null
+          - positive_value
+      - name: coupon_rate
+        data_tests:
+          - not_null
+          - non_negative_value
+      - name: maturity_date
+        data_tests:
+          - not_null
+      - name: currency
+        data_tests:
+          - not_null
+      - name: insert_time
+        data_tests:
+          - not_null
+
+  - name: oltp_fx_trades
+    columns:
+      - name: trade_id
+        data_tests:
+          - not_null
+          - unique
+      - name: account_number
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('accounts')
+                field: account_number
+      - name: currency_pair
+        data_tests:
+          - not_null
+      - name: base_notional
+        data_tests:
+          - not_null
+          - non_zero_value
+      - name: contract_rate
+        data_tests:
+          - not_null
+          - positive_value
+      - name: value_date
+        data_tests:
+          - not_null
+      - name: instrument_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['SPOT', 'FORWARD']
+      - name: insert_time
+        data_tests:
+          - not_null
+
+  - name: oltp_commodity_trades
+    columns:
+      - name: trade_id
+        data_tests:
+          - not_null
+          - unique
+      - name: account_number
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('accounts')
+                field: account_number
+      - name: commodity_code
+        data_tests:
+          - not_null
+      - name: contract_month
+        data_tests:
+          - not_null
+      - name: side
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BUY', 'SELL']
+      - name: lots
+        data_tests:
+          - not_null
+          - positive_value
+      - name: contract_multiplier
+        data_tests:
+          - not_null
+          - positive_value
+      - name: trade_price
+        data_tests:
+          - not_null
+          - positive_value
+      - name: currency
+        data_tests:
+          - not_null
+      - name: insert_time
+        data_tests:
+          - not_null
+
+  - name: oltp_options_trades
+    columns:
+      - name: trade_id
+        data_tests:
+          - not_null
+          - unique
+      - name: account_number
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('accounts')
+                field: account_number
+      - name: option_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['CALL', 'PUT']
+      - name: side
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BUY', 'SELL']
+      - name: contracts
+        data_tests:
+          - not_null
+          - positive_value
+      - name: strike_price
+        data_tests:
+          - not_null
+          - positive_value
+      - name: expiry_date
+        data_tests:
+          - not_null
+      - name: implied_vol
+        data_tests:
+          - not_null
+          - positive_value
+      - name: delta
+        data_tests:
+          - numeric_range:
+              arguments:
+                minimum: -1
+                maximum: 1
+      - name: underlying_asset
+        data_tests:
+          - not_null
+      - name: currency
+        data_tests:
+          - not_null
+      - name: insert_time
+        data_tests:
+          - not_null
+
+  - name: hist_equity_rates
+    data_tests:
+      - valid_ohlc
+      - unique_combination:
+          arguments:
+            columns: ['asset_name', 'trade_date']
+    columns: &historical_rate_columns
+      - name: hist_id
+        data_tests:
+          - not_null
+          - unique
+      - name: asset_name
+        data_tests:
+          - not_null
+      - name: trade_date
+        data_tests:
+          - not_null
+      - name: open_rate
+        data_tests:
+          - not_null
+      - name: closing_rate
+        data_tests:
+          - not_null
+      - name: highest_rate
+        data_tests:
+          - not_null
+      - name: lowest_rate
+        data_tests:
+          - not_null
+
+  - name: hist_fixed_income_rates
+    data_tests:
+      - valid_ohlc
+      - unique_combination:
+          arguments:
+            columns: ['asset_name', 'trade_date']
+    columns: *historical_rate_columns
+
+  - name: hist_fx_rates
+    data_tests:
+      - valid_ohlc
+      - unique_combination:
+          arguments:
+            columns: ['asset_name', 'trade_date']
+    columns: *historical_rate_columns
+
+  - name: hist_commodity_rates
+    data_tests:
+      - valid_ohlc
+      - unique_combination:
+          arguments:
+            columns: ['asset_name', 'trade_date']
+    columns: *historical_rate_columns
+
+  - name: hist_options_rates
+    data_tests:
+      - valid_ohlc
+      - unique_combination:
+          arguments:
+            columns: ['asset_name', 'trade_date']
+    columns: *historical_rate_columns

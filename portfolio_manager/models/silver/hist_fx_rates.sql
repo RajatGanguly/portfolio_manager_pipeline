@@ -1,0 +1,1 @@
+{{ silver_history_rates('hist_fx_rates') }}

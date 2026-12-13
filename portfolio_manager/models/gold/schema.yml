@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: gold_account_var_scenarios
+    description: Historical daily and ten-session P&L scenarios by account and asset class in account base currency where market data is available.
+    columns:
+      - name: account_number
+        data_tests:
+          - not_null
+      - name: scenario_date
+        data_tests:
+          - not_null
+      - name: horizon_days
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 10]
+      - name: asset_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['equity', 'fixed_income', 'fx', 'commodity', 'options', 'portfolio_total']
+      - name: pnl_base_currency
+        data_tests:
+          - not_null
+      - name: unpriced_position_count
+        data_tests:
+          - not_null
+
+  - name: gold_account_historical_var
+    description: One row per account with 95% and 99% historical VaR for one- and ten-session horizons by asset class and in total.
+    data_tests:
+      - position_coverage_consistent
+      - valid_var_metrics:
+          arguments:
+            columns:
+              - equity_var_95_1d
+              - equity_var_99_1d
+              - equity_var_95_10d
+              - equity_var_99_10d
+              - fixed_income_var_95_1d
+              - fixed_income_var_99_1d
+              - fixed_income_var_95_10d
+              - fixed_income_var_99_10d
+              - fx_var_95_1d
+              - fx_var_99_1d
+              - fx_var_95_10d
+              - fx_var_99_10d
+              - commodity_var_95_1d
+              - commodity_var_99_1d
+              - commodity_var_95_10d
+              - commodity_var_99_10d
+              - options_var_95_1d
+              - options_var_99_1d
+              - options_var_95_10d
+              - options_var_99_10d
+              - portfolio_var_95_1d
+              - portfolio_var_99_1d
+              - portfolio_var_95_10d
+              - portfolio_var_99_10d
+    columns:
+      - name: account_number
+        data_tests:
+          - not_null
+          - unique
+      - name: base_currency
+        data_tests:
+          - not_null
+      - name: position_history_coverage_pct
+        data_tests:
+          - not_null
+          - numeric_range:
+              arguments:
+                minimum: 0
+                maximum: 100
+      - name: pricing_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['COMPLETE', 'INCOMPLETE']
+      - name: priced_position_count
+        data_tests:
+          - not_null
+      - name: unpriced_position_count
+        data_tests:
+          - not_null
+      - name: total_position_count
+        data_tests:
+          - not_null
+      - name: historical_scenarios_1d
+        data_tests:
+          - not_null
+      - name: historical_scenarios_10d
+        data_tests:
+          - not_null
